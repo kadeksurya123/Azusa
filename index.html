@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forget Me Not (2015) — Wasurenai to Chikatta Boku ga Ita</title>
+  <meta name="description"
+    content="A landing page dedicated to the Japanese film Forget Me Not (2015) — a bittersweet tale of memory, love, and the invisible girl who disappears from everyone's hearts." />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastel: {
+              rose: '#f4c2c2',
+              pink: '#f8d7da',
+              lavender: '#e6d8f0',
+              lilac: '#c9b1d0',
+              sky: '#b5d4e8',
+              cream: '#fef9ef',
+              peach: '#fadcd9',
+              sage: '#c8d5b9',
+              mist: '#eee8e3',
+              warm: '#f5ebe0',
+            },
+            film: {
+              dark: '#3a3042',
+              mid: '#635572',
+              light: '#9b8fb4',
+              accent: '#d4a5a5',
+              gold: '#dbb98f',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out forwards',
+            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+            'float': 'float 6s ease-in-out infinite',
+            'float-delay': 'float 6s ease-in-out 2s infinite',
+            'shimmer': 'shimmer 3s ease-in-out infinite',
+            'petal-fall': 'petalFall 8s linear infinite',
+            'slide-up': 'slideUp 0.5s ease-out forwards',
+            'note-appear': 'noteAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-15px)' },
+            },
+            shimmer: {
+              '0%, 100%': { opacity: '0.5' },
+              '50%': { opacity: '1' },
+            },
+            petalFall: {
+              '0%': { transform: 'translateY(-10%) rotate(0deg)', opacity: '1' },
+              '100%': { transform: 'translateY(110vh) rotate(720deg)', opacity: '0' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(40px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            noteAppear: {
+              '0%': { opacity: '0', transform: 'scale(0.3) rotate(-12deg)' },
+              '100%': { opacity: '1', transform: 'scale(1) rotate(var(--rotate, -2deg))' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* Base resets & custom styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #fef9ef;
+      color: #3a3042;
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f5ebe0;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #c9b1d0;
+      border-radius: 99px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9b8fb4;
+    }
+
+    /* Petal particles */
+    .petal {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(ellipse, #f4c2c280, #fadcd960);
+      border-radius: 50% 0 50% 0;
+      pointer-events: none;
+      z-index: 1;
+      animation: petalFall linear infinite;
+    }
+
+    /* Hero overlay */
+    .hero-overlay {
+      background: linear-gradient(180deg,
+          rgba(254, 249, 239, 0.1) 0%,
+          rgba(254, 249, 239, 0.4) 40%,
+          rgba(254, 249, 239, 0.85) 75%,
+          rgba(254, 249, 239, 1) 100%);
+    }
+
+    /* Glass card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* Sticky note styles */
+    .sticky-note {
+      --rotate: -2deg;
+      transform: rotate(var(--rotate));
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sticky-note:hover {
+      transform: rotate(0deg) scale(1.05);
+      box-shadow: 0 10px 40px rgba(58, 48, 66, 0.15);
+    }
+
+    /* Timeline line gradient */
+    .timeline-line {
+      background: linear-gradient(180deg, #f4c2c2, #c9b1d0, #b5d4e8, #d4a5a5, #dbb98f);
+    }
+
+    /* Intersection observer fade */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Character card hover effect */
+    .character-card {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    }
+
+    .character-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(58, 48, 66, 0.15);
+    }
+
+    .character-card .char-img {
+      transition: transform 0.6s ease, filter 0.4s ease;
+      filter: brightness(1.1) contrast(1.05);
+    }
+
+    .character-card:hover .char-img {
+      transform: scale(1.08);
+    }
+
+    .character-card .char-overlay {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .character-card:hover .char-overlay {
+      opacity: 1;
+    }
+
+    /* Nav blur */
+    .nav-glass {
+      background: rgba(254, 249, 239, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Input focus ring */
+    .memory-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(201, 177, 208, 0.4);
+    }
+
+    /* Note colors */
+    .note-yellow {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+    }
+
+    .note-pink {
+      background: linear-gradient(135deg, #fce7f3, #f9a8d4);
+    }
+
+    .note-blue {
+      background: linear-gradient(135deg, #dbeafe, #93c5fd);
+    }
+
+    .note-green {
+      background: linear-gradient(135deg, #d1fae5, #6ee7b7);
+    }
+
+    .note-purple {
+      background: linear-gradient(135deg, #ede9fe, #c4b5fd);
+    }
+
+    .note-peach {
+      background: linear-gradient(135deg, #fadcd9, #f4c2c2);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ PETALS (decorative) ============ -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav id="navbar"
+    class="fixed top-0 left-0 right-0 z-50 nav-glass border-b border-white/40 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+      <a href="#hero" class="font-display text-lg sm:text-xl font-semibold text-film-dark tracking-wide">
+        忘れないと<span class="text-film-accent">誓った</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="text-sm font-medium text-film-mid hover:text-film-dark transition-colors">About</a>
+        <a href="#characters"
+          class="text-sm font-medium text-film-mid hover:text-film-dark transition-colors">Characters</a>
+        <a href="#timeline"
+          class="text-sm font-medium text-film-mid hover:text-film-dark transition-colors">Timeline</a>
+        <a href="#memory-wall"
+          class="text-sm font-medium text-film-mid hover:text-film-dark transition-colors">Memories</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-pastel-warm transition-colors"
+        aria-label="Menu">
+        <svg class="w-6 h-6 text-film-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/30">
+      <div class="px-4 py-4 flex flex-col gap-3">
+        <a href="#about"
+          class="mobile-link text-sm font-medium text-film-mid hover:text-film-dark transition-colors py-2">About</a>
+        <a href="#characters"
+          class="mobile-link text-sm font-medium text-film-mid hover:text-film-dark transition-colors py-2">Characters</a>
+        <a href="#timeline"
+          class="mobile-link text-sm font-medium text-film-mid hover:text-film-dark transition-colors py-2">Timeline</a>
+        <a href="#memory-wall"
+          class="mobile-link text-sm font-medium text-film-mid hover:text-film-dark transition-colors py-2">Memories</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background image -->
+    <div class="absolute inset-0">
+      <img src="assets/hero-bg.png" alt="" class="w-full h-full object-cover" />
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-4 sm:px-6 max-w-3xl mx-auto">
+      <!-- Japanese title -->
+      <p class="font-display text-film-light text-sm sm:text-base tracking-[0.3em] uppercase mb-4 animate-fade-in"
+        style="animation-delay: 0.2s; opacity: 0;">
+        忘れないと誓った僕がいた
+      </p>
+
+      <!-- English Title -->
+      <h1
+        class="font-display text-4xl sm:text-5xl md:text-7xl font-bold text-film-dark leading-tight mb-4 animate-fade-in-up"
+        style="animation-delay: 0.5s; opacity: 0;">
+        Forget Me<br /><span class="text-film-accent italic">Not</span>
+      </h1>
+
+      <!-- Year -->
+      <div class="flex items-center justify-center gap-3 mb-6 animate-fade-in"
+        style="animation-delay: 0.8s; opacity: 0;">
+        <span class="w-12 h-[1px] bg-film-light"></span>
+        <span class="text-film-light font-medium text-sm tracking-widest">2 0 1 5</span>
+        <span class="w-12 h-[1px] bg-film-light"></span>
+      </div>
+
+      <!-- Synopsis -->
+      <p class="text-film-mid text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10 animate-fade-in-up"
+        style="animation-delay: 1s; opacity: 0;">
+        Seorang gadis yang perlahan menghilang dari ingatan semua orang di sekitarnya.
+        Hanya satu orang yang bersumpah untuk tidak melupakannya — sebuah kisah cinta yang menyentuh tentang memori,
+        kehilangan, dan janji yang tak bisa ditepati.
+      </p>
+
+      <!-- CTA Button -->
+      <div class="animate-fade-in-up" style="animation-delay: 1.3s; opacity: 0;">
+        <a href="#memory-wall" id="explore-btn"
+          class="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-film-dark/90 text-pastel-cream text-sm font-semibold tracking-wide hover:bg-film-dark hover:shadow-2xl hover:shadow-film-dark/20 transition-all duration-400">
+          <svg class="w-5 h-5 text-pastel-rose group-hover:animate-shimmer" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          Explore Memories
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+        <div class="w-6 h-10 rounded-full border-2 border-film-light/50 flex justify-center pt-2">
+          <div class="w-1.5 h-3 rounded-full bg-film-light/60 animate-slide-up"
+            style="animation-iteration-count: infinite; animation-duration: 1.5s;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / SYNOPSIS ============ -->
+  <section id="about" class="py-20 sm:py-28 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <span class="text-film-accent text-xs font-semibold tracking-[0.25em] uppercase">About The Film</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-film-dark mt-3 mb-4">Sebuah Janji yang Terlupakan
+        </h2>
+        <div class="w-16 h-[2px] bg-gradient-to-r from-pastel-rose to-pastel-lavender mx-auto"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <div class="glass-card rounded-2xl p-8 sm:p-10">
+            <p class="text-film-mid leading-relaxed mb-6">
+              <span class="font-display text-2xl text-film-dark font-semibold italic">"Forget Me Not"</span>
+              mengisahkan tentang <strong class="text-film-dark">Takashi Hayama</strong>, seorang siswa SMA yang
+              menjalani kehidupan sekolahnya
+              dengan biasa-biasa saja hingga ia bertemu dengan <strong class="text-film-dark">Azusa Oribe</strong> —
+              seorang gadis misterius
+              yang secara perlahan menghilang dari ingatan semua orang.
+            </p>
+            <p class="text-film-mid leading-relaxed mb-6">
+              Satu per satu, teman-teman dan bahkan keluarganya melupakan keberadaan Azusa.
+              Hanya Takashi yang masih mengingatnya, dan ia berjanji untuk tidak pernah melupakannya.
+            </p>
+            <p class="text-film-mid leading-relaxed">
+              Namun, ketika kekuatan yang membuat Azusa menghilang semakin kuat,
+              Takashi harus berjuang melawan waktu dan takdir untuk menjaga janjinya —
+              bahwa ia <em class="text-film-accent font-medium">tidak akan pernah melupakan gadis itu</em>.
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay: 0.2s;">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass-card rounded-xl p-5 text-center">
+              <span class="text-2xl mb-2 block">🎬</span>
+              <p class="text-xs text-film-light font-medium uppercase tracking-wider mb-1">Director</p>
+              <p class="text-sm text-film-dark font-semibold">Kei Horie</p>
+            </div>
+            <div class="glass-card rounded-xl p-5 text-center">
+              <span class="text-2xl mb-2 block">📖</span>
+              <p class="text-xs text-film-light font-medium uppercase tracking-wider mb-1">Based On</p>
+              <p class="text-sm text-film-dark font-semibold">Novel by Takuji Ichikawa</p>
+            </div>
+            <div class="glass-card rounded-xl p-5 text-center">
+              <span class="text-2xl mb-2 block">🌸</span>
+              <p class="text-xs text-film-light font-medium uppercase tracking-wider mb-1">Genre</p>
+              <p class="text-sm text-film-dark font-semibold">Romance, Fantasy, Drama</p>
+            </div>
+            <div class="glass-card rounded-xl p-5 text-center">
+              <span class="text-2xl mb-2 block">📅</span>
+              <p class="text-xs text-film-light font-medium uppercase tracking-wider mb-1">Release</p>
+              <p class="text-sm text-film-dark font-semibold">March 2015</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHARACTER PROFILES ============ -->
+  <section id="characters"
+    class="py-20 sm:py-28 px-4 sm:px-6 bg-gradient-to-b from-pastel-cream via-pastel-warm to-pastel-cream">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <span class="text-film-accent text-xs font-semibold tracking-[0.25em] uppercase">Characters</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-film-dark mt-3 mb-4">Dua Jiwa yang Terikat</h2>
+        <div class="w-16 h-[2px] bg-gradient-to-r from-pastel-rose to-pastel-lavender mx-auto"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <!-- Takashi Card -->
+        <div class="reveal character-card glass-card rounded-2xl overflow-hidden cursor-default" id="card-takashi">
+          <div class="relative h-80 sm:h-96 overflow-hidden">
+            <img src="assets/takashi.jpeg" alt="Takashi Hayama" class="char-img w-full h-full object-cover object-center" />
+            <div
+              class="char-overlay absolute inset-0 bg-gradient-to-t from-film-dark/60 via-transparent to-transparent flex items-end p-6">
+              <p class="text-pastel-cream/90 text-sm leading-relaxed italic">
+                "Aku tidak akan pernah melupakanmu, aku berjanji..."
+              </p>
+            </div>
+          </div>
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-pastel-sky/50 flex items-center justify-center text-lg">🧑</div>
+              <div>
+                <h3 class="font-display text-xl font-bold text-film-dark">Takashi Hayama</h3>
+                <p class="text-xs text-film-light font-medium tracking-wider uppercase">Protagonist</p>
+              </div>
+            </div>
+            <p class="text-sm text-film-mid leading-relaxed">
+              Siswa SMA biasa yang hidupnya berubah ketika ia menyadari bahwa ia satu-satunya orang yang masih ingat
+              keberadaan Azusa. Dengan tekad yang kuat, ia berjanji untuk menjaga kenangan mereka,
+              meskipun seluruh dunia telah melupakannya.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-pastel-sky/30 text-film-mid text-xs font-medium">Setia</span>
+              <span
+                class="px-3 py-1 rounded-full bg-pastel-lavender/30 text-film-mid text-xs font-medium">Pemberani</span>
+              <span class="px-3 py-1 rounded-full bg-pastel-sage/30 text-film-mid text-xs font-medium">Lembut</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Azusa Card -->
+        <div class="reveal character-card glass-card rounded-2xl overflow-hidden cursor-default"
+          style="transition-delay: 0.15s;" id="card-azusa">
+          <div class="relative h-80 sm:h-96 overflow-hidden">
+            <img src="assets/azusa.jpeg" alt="Azusa Oribe" class="char-img w-full h-full object-cover object-center" />
+            <div
+              class="char-overlay absolute inset-0 bg-gradient-to-t from-film-dark/60 via-transparent to-transparent flex items-end p-6">
+              <p class="text-pastel-cream/90 text-sm leading-relaxed italic">
+                "Meskipun suatu hari nanti kau melupakanku, aku akan baik-baik saja..."
+              </p>
+            </div>
+          </div>
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-pastel-rose/50 flex items-center justify-center text-lg">👩</div>
+              <div>
+                <h3 class="font-display text-xl font-bold text-film-dark">Azusa Oribe</h3>
+                <p class="text-xs text-film-light font-medium tracking-wider uppercase">Heroine</p>
+              </div>
+            </div>
+            <p class="text-sm text-film-mid leading-relaxed">
+              Gadis misterius yang secara perlahan menghilang dari ingatan semua orang.
+              Meskipun menghadapi kenyataan pahit bahwa keberadaannya akan terhapus,
+              Azusa tetap tersenyum dan menikmati setiap momen bersama Takashi.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-pastel-rose/30 text-film-mid text-xs font-medium">Misterius</span>
+              <span class="px-3 py-1 rounded-full bg-pastel-peach/40 text-film-mid text-xs font-medium">Lembut
+                Hati</span>
+              <span class="px-3 py-1 rounded-full bg-pastel-lavender/30 text-film-mid text-xs font-medium">Tegar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTERACTIVE TIMELINE ============ -->
+  <section id="timeline" class="py-20 sm:py-28 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <span class="text-film-accent text-xs font-semibold tracking-[0.25em] uppercase">Emotional Journey</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-film-dark mt-3 mb-4">Perjalanan Mereka</h2>
+        <div class="w-16 h-[2px] bg-gradient-to-r from-pastel-rose to-pastel-lavender mx-auto"></div>
+      </div>
+
+      <div class="relative">
+        <!-- Vertical timeline line -->
+        <div class="absolute left-4 sm:left-8 top-0 bottom-0 w-[3px] timeline-line rounded-full"></div>
+
+        <!-- Timeline items -->
+        <div class="space-y-12 sm:space-y-16">
+
+          <!-- Item 1 -->
+          <div class="reveal relative pl-14 sm:pl-20">
+            <div
+              class="absolute left-[7px] sm:left-[23px] top-1 w-7 h-7 rounded-full bg-pastel-rose border-4 border-pastel-cream flex items-center justify-center">
+              <span class="text-xs">🌸</span>
+            </div>
+            <div class="glass-card rounded-xl p-5 sm:p-6">
+              <span class="text-xs text-film-accent font-semibold tracking-wider uppercase">Awal</span>
+              <h3 class="font-display text-lg font-bold text-film-dark mt-1 mb-2">Pertemuan Pertama</h3>
+              <p class="text-sm text-film-mid leading-relaxed">
+                Takashi bertemu Azusa untuk pertama kalinya di sekolah. Ada sesuatu yang berbeda tentang gadis ini —
+                sebuah perasaan aneh yang tidak bisa ia jelaskan, seolah mereka pernah bertemu sebelumnya.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="reveal relative pl-14 sm:pl-20" style="transition-delay: 0.1s;">
+            <div
+              class="absolute left-[7px] sm:left-[23px] top-1 w-7 h-7 rounded-full bg-pastel-lavender border-4 border-pastel-cream flex items-center justify-center">
+              <span class="text-xs">💜</span>
+            </div>
+            <div class="glass-card rounded-xl p-5 sm:p-6">
+              <span class="text-xs text-film-light font-semibold tracking-wider uppercase">Perkembangan</span>
+              <h3 class="font-display text-lg font-bold text-film-dark mt-1 mb-2">Perasaan yang Tumbuh</h3>
+              <p class="text-sm text-film-mid leading-relaxed">
+                Seiring waktu, Takashi dan Azusa semakin dekat. Mereka menghabiskan waktu bersama —
+                tertawa, berbagi cerita, dan menciptakan kenangan indah di musim yang berwarna.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="reveal relative pl-14 sm:pl-20" style="transition-delay: 0.2s;">
+            <div
+              class="absolute left-[7px] sm:left-[23px] top-1 w-7 h-7 rounded-full bg-pastel-sky border-4 border-pastel-cream flex items-center justify-center">
+              <span class="text-xs">💧</span>
+            </div>
+            <div class="glass-card rounded-xl p-5 sm:p-6">
+              <span class="text-xs text-film-accent font-semibold tracking-wider uppercase">Konflik</span>
+              <h3 class="font-display text-lg font-bold text-film-dark mt-1 mb-2">Mulai Terlupakan</h3>
+              <p class="text-sm text-film-mid leading-relaxed">
+                Keajaiban yang menyakitkan mulai terjadi — satu per satu, orang-orang mulai melupakan Azusa.
+                Teman-teman, guru, bahkan keluarganya. Seolah ia tidak pernah ada.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="reveal relative pl-14 sm:pl-20" style="transition-delay: 0.3s;">
+            <div
+              class="absolute left-[7px] sm:left-[23px] top-1 w-7 h-7 rounded-full bg-film-accent border-4 border-pastel-cream flex items-center justify-center">
+              <span class="text-xs">🤝</span>
+            </div>
+            <div class="glass-card rounded-xl p-5 sm:p-6">
+              <span class="text-xs text-film-gold font-semibold tracking-wider uppercase">Janji</span>
+              <h3 class="font-display text-lg font-bold text-film-dark mt-1 mb-2">Sumpah untuk Mengingat</h3>
+              <p class="text-sm text-film-mid leading-relaxed">
+                Takashi menyadari apa yang terjadi dan membuat janji yang paling tulus — ia tidak akan pernah melupakan
+                Azusa.
+                Sebuah janji dari hati yang mencintai, melawan arus takdir yang kejam.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="reveal relative pl-14 sm:pl-20" style="transition-delay: 0.4s;">
+            <div
+              class="absolute left-[7px] sm:left-[23px] top-1 w-7 h-7 rounded-full bg-film-gold border-4 border-pastel-cream flex items-center justify-center">
+              <span class="text-xs">✨</span>
+            </div>
+            <div class="glass-card rounded-xl p-5 sm:p-6">
+              <span class="text-xs text-film-gold font-semibold tracking-wider uppercase">Akhir</span>
+              <h3 class="font-display text-lg font-bold text-film-dark mt-1 mb-2">Kenangan Abadi</h3>
+              <p class="text-sm text-film-mid leading-relaxed">
+                Meskipun takdir berusaha menghapus segalanya, cinta sejati meninggalkan jejak yang tidak pernah
+                benar-benar hilang.
+                Dalam hati yang paling dalam, kenangan itu tetap hidup — selamanya.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEMORY WALL ============ -->
+  <section id="memory-wall"
+    class="py-20 sm:py-28 px-4 sm:px-6 bg-gradient-to-b from-pastel-cream via-pastel-mist to-pastel-cream">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal text-center mb-12">
+        <span class="text-film-accent text-xs font-semibold tracking-[0.25em] uppercase">Interactive</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-film-dark mt-3 mb-4">Memory Wall</h2>
+        <p class="text-film-mid text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+          Tuliskan pesan atau kenangan singkatmu. Setiap pesan akan menjadi catatan kecil di dinding kenangan ini.
+        </p>
+        <div class="w-16 h-[2px] bg-gradient-to-r from-pastel-rose to-pastel-lavender mx-auto mt-4"></div>
+      </div>
+
+      <!-- Input area -->
+      <div class="reveal max-w-lg mx-auto mb-12">
+        <form id="memory-form" class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="memory-input"
+            class="memory-input flex-1 px-5 py-3.5 rounded-xl glass-card text-sm text-film-dark placeholder:text-film-light/60 border-0"
+            placeholder="Tuliskan kenangan atau pesanmu..." maxlength="120" required autocomplete="off" />
+          <button type="submit" id="memory-submit"
+            class="px-6 py-3.5 rounded-xl bg-film-dark text-pastel-cream text-sm font-semibold hover:bg-film-mid transition-colors duration-300 flex items-center justify-center gap-2 whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Tambah
+          </button>
+        </form>
+        <p class="text-xs text-film-light mt-2 text-center">Maksimal 120 karakter per pesan</p>
+      </div>
+
+      <!-- Notes wall -->
+      <div id="memory-notes" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 min-h-[200px]">
+        <!-- Default notes -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="py-12 px-4 sm:px-6 border-t border-pastel-lavender/20">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="font-display text-2xl text-film-dark font-semibold mb-3">
+        忘れないと誓った僕がいた
+      </p>
+      <p class="text-sm text-film-light mb-6">
+        Forget Me Not (2015) — Wasurenai to Chikatta Boku ga Ita
+      </p>
+      <div class="flex items-center justify-center gap-4 mb-8">
+        <span class="w-8 h-[1px] bg-film-light/30"></span>
+        <span class="text-pastel-rose text-lg">🌸</span>
+        <span class="w-8 h-[1px] bg-film-light/30"></span>
+      </div>
+      <p class="text-xs text-film-light/60">
+        Fan-made tribute page. All rights to the original creators.
+        <br />Built with ♡ and Tailwind CSS.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    // ==============================
+    // 1. CHERRY BLOSSOM PETALS
+    // ==============================
+    function createPetals() {
+      const container = document.getElementById('petals-container');
+      const petalCount = window.innerWidth < 768 ? 8 : 15;
+
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.animationDuration = (6 + Math.random() * 8) + 's';
+        petal.style.animationDelay = (Math.random() * 10) + 's';
+        petal.style.width = (8 + Math.random() * 10) + 'px';
+        petal.style.height = (8 + Math.random() * 10) + 'px';
+        petal.style.opacity = 0.3 + Math.random() * 0.4;
+        container.appendChild(petal);
+      }
+    }
+    createPetals();
+
+    // ==============================
+    // 2. MOBILE MENU TOGGLE
+    // ==============================
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    // Close menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // ==============================
+    // 3. NAVBAR SCROLL EFFECT
+    // ==============================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-lg', 'shadow-film-dark/5');
+      } else {
+        navbar.classList.remove('shadow-lg', 'shadow-film-dark/5');
+      }
+    });
+
+    // ==============================
+    // 4. INTERSECTION OBSERVER (reveal on scroll)
+    // ==============================
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px',
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ==============================
+    // 5. MEMORY WALL LOGIC
+    // ==============================
+    const noteColors = ['note-yellow', 'note-pink', 'note-blue', 'note-green', 'note-purple', 'note-peach'];
+    const rotations = ['-3deg', '-1deg', '1deg', '2deg', '-2deg', '3deg', '0deg'];
+
+    const memoryForm = document.getElementById('memory-form');
+    const memoryInput = document.getElementById('memory-input');
+    const memoryNotes = document.getElementById('memory-notes');
+
+    // Default notes to populate the wall
+    const defaultMessages = [
+      "Aku tidak akan melupakanmu 🌸",
+      "Kenangan kita akan hidup selamanya",
+      "Musim semi tahun itu, aku bertemu dirimu ✨",
+      "Bahkan waktu pun tak bisa menghapus cinta",
+      "Setiap detik bersamamu, berharga 💜",
+      "Forget me not... 🌼",
+    ];
+
+    function createNote(message, isDefault = false) {
+      const note = document.createElement('div');
+      const color = noteColors[Math.floor(Math.random() * noteColors.length)];
+      const rotation = rotations[Math.floor(Math.random() * rotations.length)];
+
+      note.className = `sticky-note ${color} rounded-lg p-4 shadow-md relative`;
+      note.style.setProperty('--rotate', rotation);
+
+      if (!isDefault) {
+        note.style.opacity = '0';
+        note.classList.add('animate-note-appear');
+      }
+
+      // Create pin decoration
+      const pin = document.createElement('div');
+      pin.className = 'absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-film-dark/30 shadow-sm';
+      note.appendChild(pin);
+
+      // Create message text
+      const text = document.createElement('p');
+      text.className = 'text-sm text-film-dark/80 leading-relaxed mt-2 break-words';
+      text.textContent = message;
+      note.appendChild(text);
+
+      // Create timestamp
+      const time = document.createElement('span');
+      time.className = 'block text-[10px] text-film-light/50 mt-2 text-right';
+      const now = new Date();
+      time.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      note.appendChild(time);
+
+      return note;
+    }
+
+    // Populate default notes
+    defaultMessages.forEach((msg) => {
+      const note = createNote(msg, true);
+      memoryNotes.appendChild(note);
+    });
+
+    // Handle form submission
+    memoryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const message = memoryInput.value.trim();
+      if (!message) return;
+
+      const note = createNote(message);
+      // Insert at the beginning
+      memoryNotes.insertBefore(note, memoryNotes.firstChild);
+
+      // Clear input
+      memoryInput.value = '';
+      memoryInput.focus();
+
+      // Smooth scroll to the new note
+      note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // ==============================
+    // 6. ENHANCED SMOOTH SCROLL (all anchor links)
+    // ==============================
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function smoothScrollTo(targetEl, duration = 1000) {
+      const navbarHeight = navbar.offsetHeight + 16; // extra breathing room
+      const targetPosition = targetEl.getBoundingClientRect().top + window.scrollY - navbarHeight;
+      const startPosition = window.scrollY;
+      const distance = targetPosition - startPosition;
+      let startTime = null;
+
+      function scrollStep(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeInOutCubic(progress);
+
+        window.scrollTo(0, startPosition + distance * easedProgress);
+
+        if (elapsed < duration) {
+          requestAnimationFrame(scrollStep);
+        }
+      }
+
+      requestAnimationFrame(scrollStep);
+    }
+
+    // Attach smooth scroll to ALL anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = anchor.getAttribute('href');
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          smoothScrollTo(targetEl, 900);
+        }
+      });
+    });
+
+    // ==============================
+    // 7. ACTIVE NAV LINK HIGHLIGHTING
+    // ==============================
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + navbar.offsetHeight + 100;
+
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+
+        if (scrollPos >= top && scrollPos < top + height) {
+          navLinks.forEach(link => {
+            link.classList.remove('text-film-dark', 'font-semibold');
+            link.classList.add('text-film-mid');
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('text-film-dark', 'font-semibold');
+              link.classList.remove('text-film-mid');
+            }
+          });
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+  </script>
+</body>
+
+</html>
